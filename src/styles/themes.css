@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Section motion — one entrance animation per section, one brand palette.
+
+   Every section uses the same navy / blue / gold brand colours defined in
+   global.css. What changes from section to section is how its content arrives,
+   chosen to suit what the section is about. All of these are medium-strength:
+   short distances, no flips, no blur, nothing that loops.
+
+   Each rule only overrides the *starting* state of a section's [data-reveal]
+   items; the shared rule in global.css animates them back to rest. Section
+   headings keep the line-by-line mask everywhere as the constant signature.
+   ========================================================================== */
+
+/* 03 Services — the pinned photo stage settles from a slight zoom; rows rise in order */
+#services .showcase__stage[data-reveal]:not([data-revealed]) { scale: 0.96; }
+#services .showcase__item[data-reveal]:not([data-revealed]) { translate: 0 2rem; }
+/* …and on phones and tablets each card's own photo is unveiled from the top */
+#services .showcase__thumb { clip-path: inset(0 round var(--radius-sm)); transition: clip-path 1s var(--ease) var(--d, 0ms); }
+#services .showcase__thumb img { transition: transform 1.3s var(--ease) var(--d, 0ms); }
+#services .showcase__item:not([data-revealed]) .showcase__thumb { clip-path: inset(0 0 100% 0 round var(--radius-sm)); }
+#services .showcase__item:not([data-revealed]) .showcase__thumb img { transform: scale(1.2); }
+
+/* 04 Products — each card rises while its photo settles from a slight zoom */
+#products .trade-card[data-reveal]:not([data-revealed]) { translate: 0 2rem; scale: none; }
+#products .trade-card:not([data-revealed]) .trade-card__img img { transform: scale(1.18); }
+
+/* 05 Procurement — numbered cards step up in order, like a checklist filling in */
+#procurement .card[data-reveal]:not([data-revealed]) { translate: 0 2.25rem; }
+
+/* 06 Procurement network — the photo and the list arrive from opposite sides */
+
+/* 08 Customs — cards are set down from above, like documents being stamped */
+#customs .card[data-reveal]:not([data-revealed]) { translate: 0 -1.75rem; }
+
+/* 09 Quality — cards ease in from slightly oversized, like focusing a lens */
+#quality .card[data-reveal]:not([data-revealed]) { translate: none; scale: 1.05; }
+
+/* 10 Supply chain — each stage slides in along the direction of the route */
+#supply-chain .chain__step[data-reveal]:not([data-revealed]) { translate: -1.75rem 0; scale: 0.92; }
+
+/* 11 Process — cards come in from their own side of the timeline */
+#process .timeline__card[data-reveal='left']:not([data-revealed]) { translate: -3rem 0; }
+#process .timeline__card[data-reveal='right']:not([data-revealed]) { translate: 3rem 0; }
+
+/* 12 Warehousing — the photo opens upward like a warehouse shutter door */
+
+/* 13 Global network — the globe scales up, the two networks slide towards it */
+#network .network__globe[data-reveal]:not([data-revealed]) { scale: 0.85; translate: none; }
+#network .network-card[data-reveal]:not([data-revealed]) { translate: 2.5rem 0; }
+
+/* 14 About — a calm, long staggered rise */
+#about .card[data-reveal]:not([data-revealed]) { translate: 0 2.5rem; }
+#about .scope[data-reveal]:not([data-revealed]) { translate: none; scale: 0.97; }
+
+/* 15 Reviews — policy cards and the form approach each other */
+#reviews .card[data-reveal]:not([data-revealed]) { translate: -1.5rem 0; }
+#reviews .form-card[data-reveal]:not([data-revealed]) { translate: 1.5rem 0; }
+
+/* 16 Enquiry — the choices scale up, the form slides across to meet them */
+#contact .action-card[data-reveal]:not([data-revealed]) { translate: none; scale: 0.93; }
+#contact .form-card[data-reveal]:not([data-revealed]) { translate: 2.5rem 0; }
+
+/* Phones: sideways slides become a rise, so nothing pushes past the screen edge */
+@media (max-width: 39.99em) {
+  #network .network-card[data-reveal]:not([data-revealed]),
+  #process .timeline__card[data-reveal]:not([data-revealed]),
+  #contact .form-card[data-reveal]:not([data-revealed]),
+  #reviews [data-reveal]:not([data-revealed]) { translate: 0 1.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card__img, .product-card__shade, .media-frame__img, .showcase__thumb { clip-path: none !important; }
+  .showcase__thumb img { transform: none !important; }
+  .product-card__content { opacity: 1 !important; translate: none !important; }
+}
